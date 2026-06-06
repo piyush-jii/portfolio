@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PORTFOLIO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=JetBrains+Mono:wght@400;500&amp;family=Condiment&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#2b3139",
+                        "on-primary-fixed-variant": "#1f5100",
+                        "on-surface-variant": "#bccbaf",
+                        "surface-bright": "#2f3858",
+                        "inverse-surface": "#dce1ff",
+                        "space-deep": "#010828",
+                        "on-tertiary-container": "#7a5976",
+                        "on-primary": "#133800",
+                        "inverse-primary": "#2b6c00",
+                        "stardust-cream": "#EFF4FF",
+                        "outline": "#87957b",
+                        "on-primary-fixed": "#082100",
+                        "secondary-fixed-dim": "#c1c7d1",
+                        "secondary": "#c1c7d1",
+                        "on-tertiary": "#432641",
+                        "inverse-on-surface": "#262f4f",
+                        "tertiary-fixed-dim": "#e3badc",
+                        "surface-tint": "#61e100",
+                        "surface-container-highest": "#2b3354",
+                        "surface-container-low": "#101a39",
+                        "on-background": "#dce1ff",
+                        "surface-container-lowest": "#030b2b",
+                        "secondary-container": "#414750",
+                        "on-secondary-fixed-variant": "#414750",
+                        "surface-container": "#151e3d",
+                        "tertiary": "#fffdff",
+                        "on-secondary-fixed": "#161c24",
+                        "neon-thrust": "#6FFF00",
+                        "on-primary-container": "#2e7100",
+                        "outline-variant": "#3e4b35",
+                        "background": "#071130",
+                        "on-tertiary-fixed": "#2c122b",
+                        "on-secondary-container": "#b0b5c0",
+                        "primary-fixed": "#7fff36",
+                        "secondary-fixed": "#dde3ed",
+                        "glass-edge": "rgba(255, 255, 255, 0.15)",
+                        "surface": "#071130",
+                        "tertiary-container": "#ffd4f7",
+                        "surface-dim": "#071130",
+                        "primary": "#fbfff1",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#61e100",
+                        "surface-variant": "#2b3354",
+                        "tertiary-fixed": "#ffd6f7",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#dce1ff",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed-variant": "#5b3c58",
+                        "primary-container": "#6fff00",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#202848"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Anton"],
+                        "label-mono": ["JetBrains Mono"],
+                        "headline-lg": ["Anton"],
+                        "accent-cursive": ["Condiment"],
+                        "headline-lg-mobile": ["Anton"],
+                        "button-text": ["Anton"],
+                        "body-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["96px", {"lineHeight": "90px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                        "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "headline-lg": ["64px", {"lineHeight": "60px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                        "accent-cursive": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["48px", {"lineHeight": "44px", "fontWeight": "400"}],
+                        "button-text": ["18px", {"lineHeight": "24px", "letterSpacing": "0.05em", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #010828; }
+        
+        .texture-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 50;
+            pointer-events: none;
+            mix-blend-mode: lighten;
+            opacity: 0.15;
+            background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+        }
+
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            position: relative;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+
+        .liquid-glass::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            padding: 1px;
+            border-radius: inherit;
+            background: linear-gradient(to bottom right, rgba(255,255,255,0.2), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(111, 255, 0, 0.4);
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .fui-bracket::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px;
+            width: 10px; height: 10px;
+            border-top: 1px solid #6FFF00;
+            border-left: 1px solid #6FFF00;
+        }
+
+        .fui-bracket::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; right: -2px;
+            width: 10px; height: 10px;
+            border-bottom: 1px solid #6FFF00;
+            border-right: 1px solid #6FFF00;
+        }
+    </style>
+<style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    .particles-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10;
+    }
+    .particle {
+      position: absolute;
+      background: #6FFF00;
+      border-radius: 50%;
+      opacity: 0.8;
+      box-shadow: 0 0 10px #6FFF00, 0 0 20px #6FFF00;
+      animation: float 5s infinite ease-in-out;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+      50% { transform: translateY(-20px) translateX(10px); opacity: 1; }
+    }
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(7, 17, 48, 0.9);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      z-index: 100; opacity: 0; pointer-events: none;
+      transition: opacity 0.4s ease;
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+    .modal-content {
+      transform: scale(0.95) translateY(20px);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .modal-overlay.active .modal-content {
+      transform: scale(1) translateY(0);
+    }
+    .tech-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(111, 255, 0, 0.3); background: rgba(111, 255, 0, 0.05);
+      color: #6FFF00; padding: 2px 8px; font-size: 10px; border-radius: 4px;
+      margin-right: 4px; margin-bottom: 4px; text-transform: uppercase;
+      box-shadow: 0 0 5px rgba(111, 255, 0, 0.1); font-family: 'JetBrains Mono', monospace;
+    }
+    .desc-hover-reveal {
+      max-height: 0; opacity: 0; overflow: hidden;
+      transition: all 0.5s ease;
+    }
+    .group:hover .desc-hover-reveal {
+      max-height: 200px; opacity: 1; margin-top: 12px;
+    }
+  </style>
+  </head>
+<body class="font-body-md text-stardust-cream overflow-x-hidden selection:bg-neon-thrust selection:text-space-deep">
+<div class="texture-overlay"></div>
+<!-- Top Navigation Anchor (Shared Component) -->
+<nav class="fixed top-0 w-full z-[60] h-24 flex justify-between items-center px-margin-mobile md:px-margin-desktop bg-white/5 backdrop-blur-md border-b border-glass-edge">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-neon-thrust text-headline-lg-mobile" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+<span class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-widest">PORTFOLIO</span>
+</div>
+<!-- Desktop Nav Shell -->
+<div class="hidden md:flex items-center gap-12 font-button-text text-button-text">
+<a class="text-neon-thrust border-b-2 border-neon-thrust px-2 py-1" href="#about">ABOUT ME</a>
+<a class="text-stardust-cream/70 hover:text-neon-thrust transition-all" href="#projects">PROJECTS</a>
+<a class="text-stardust-cream/70 hover:text-neon-thrust transition-all" href="#reviews">REVIEWS</a>
+<a class="text-stardust-cream/70 hover:text-neon-thrust transition-all" href="#contact">CONTACT</a>
+</div>
+<button class="bg-neon-thrust text-space-deep font-button-text text-button-text px-8 py-3 rounded-none glow-hover transition-all active:scale-95">
+            LETS CONNECT
+        </button>
+</nav>
+<!-- SECTION 1: HERO -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+<video autoplay="" class="absolute inset-0 w-full h-full object-cover" loop="" muted="" playsinline="">
+<source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260331_045634_e1c98c76-1265-4f5c-882a-4276f2080894.mp4" type="video/mp4"/>
+</video>
+<div class="absolute inset-0 bg-space-deep/40"></div>
+<div class="relative z-10 w-full max-w-container-max px-margin-mobile md:px-margin-desktop text-center">
+<div class="relative inline-block">
+<h1 class="font-headline-xl text-[48px] md:text-headline-xl text-primary leading-tight max-w-[1000px] mx-auto">
+                    BUILDING THE FUTURE, ONE PROJECT AT A TIME
+                </h1>
+<span class="absolute -right-4 md:-right-12 top-0 md:top-4 font-accent-cursive text-accent-cursive text-neon-thrust -rotate-2 whitespace-nowrap">
+                    Piyush's Priority
+                </span>
+</div>
+</div>
+<!-- Social Icons HUD -->
+<div class="absolute bottom-12 right-margin-desktop hidden md:flex flex-col gap-4">
+<a class="w-12 h-12 liquid-glass flex items-center justify-center hover:bg-white/10 transition-all" href="#">
+<span class="material-symbols-outlined text-stardust-cream">public</span>
+</a>
+<a class="w-12 h-12 liquid-glass flex items-center justify-center hover:bg-white/10 transition-all" href="#">
+<span class="material-symbols-outlined text-stardust-cream">terminal</span>
+</a>
+<a class="w-12 h-12 liquid-glass flex items-center justify-center hover:bg-white/10 transition-all" href="#">
+<span class="material-symbols-outlined text-stardust-cream">hub</span>
+</a>
+</div>
+</section>
+<!-- SECTION 2: ABOUT -->
+<section id="about" class="relative min-h-screen flex items-center bg-space-deep py-24">
+<video autoplay="" class="absolute inset-0 w-full h-full object-cover opacity-60" loop="" muted="" playsinline="">
+<source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260331_151551_992053d1-3d3e-4b8c-abac-45f22158f411.mp4" type="video/mp4"/>
+</video>
+<div class="relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="relative">
+<div class="fui-bracket p-8 liquid-glass max-w-md">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg leading-none uppercase">
+                        HELLO! I'M <span class="relative">PIYUSH<span class="absolute -top-4 left-0 font-accent-cursive text-neon-thrust text-headline-lg-mobile lowercase mix-blend-screen opacity-80">BUCK UPP</span></span>
+</h2>
+<div class="mt-8 space-y-6 font-label-mono text-body-md text-stardust-cream uppercase leading-relaxed">
+<p>I'm a passionate Full-Stack Developer focused on building modern web applications, intuitive user experiences, and scalable digital solutions.</p>
+<p>Through code, design, and continuous learning, I transform ideas into products that solve real-world problems.</p>
+</div>
+</div>
+</div>
+<div class="hidden md:block">
+<!-- Decorative FUI element -->
+<div class="w-full aspect-square border border-glass-edge rounded-full flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-neon-thrust/20 to-transparent animate-pulse"></div>
+<div class="w-3/4 h-3/4 border border-glass-edge rounded-full flex items-center justify-center">
+<div class="w-1/2 h-1/2 border border-neon-thrust/40 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl text-neon-thrust animate-spin" style="animation-duration: 8s;">language_international</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: COLLECTION -->
+<section id="projects" class="bg-space-deep py-24">
+<div class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase max-w-2xl">
+                    COLLECTION OF <span class="font-accent-cursive text-neon-thrust normal-case">code </span> PROJECTS
+                </h2>
+<button class="group flex items-center gap-4 font-button-text text-button-text text-neon-thrust tracking-widest">
+<span>SEE ALL CREATORS</span>
+<div class="w-24 h-1 bg-neon-thrust/20 group-hover:bg-neon-thrust transition-all relative overflow-hidden">
+<div class="absolute inset-0 bg-neon-thrust -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+</div>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="liquid-glass p-1 group flex flex-col relative overflow-hidden transition-transform duration-500 hover:-translate-y-2 border border-glass-edge hover:border-neon-thrust/50 hover:shadow-[0_0_20px_rgba(111,255,0,0.2)] cursor-pointer" onclick="openModal('ecobin')">
+    <div class="relative aspect-[4/3] overflow-hidden">
+        <img src="ecobin.jpg" class="w-full h-full object-cover scale-110 group-hover:scale-100 transition-transform duration-700 opacity-80" alt="ECOBIN Project">
+        <div class="absolute inset-0 bg-gradient-to-t from-space-deep/90 via-space-deep/30 to-transparent pointer-events-none"></div>
+        <div class="particles-container" id="particles-1"></div>
+        <div class="absolute top-4 left-4">
+            <span class="font-label-mono text-[10px] bg-neon-thrust/20 text-neon-thrust px-2 py-1 border border-neon-thrust/50 backdrop-blur-sm shadow-[0_0_10px_rgba(111,255,0,0.3)]">SYSTEM ACTIVE</span>
+        </div>
+        <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end z-20">
+            <div class="flex flex-col">
+                <span class="font-label-mono text-xs text-stardust-cream mb-1 shadow-sm">Smart Waste Management Platform</span>
+            </div>
+            <button class="w-10 h-10 bg-[#8A2BE2] hover:bg-neon-thrust hover:text-space-deep flex items-center justify-center transition-all duration-300 group-hover:rotate-45 relative overflow-hidden shadow-[0_0_15px_rgba(138,43,226,0.6)] group-hover:shadow-[0_0_20px_rgba(111,255,0,0.5)]">
+                <span class="material-symbols-outlined text-white group-hover:text-space-deep relative z-10 transition-colors">arrow_outward</span>
+            </button>
+        </div>
+    </div>
+    <div class="px-5 py-5 flex-1 flex flex-col justify-between bg-space-deep/40 z-10">
+        <div>
+            <h3 class="font-headline-lg-mobile text-3xl uppercase text-primary tracking-wide drop-shadow-md">ECOBIN</h3>
+            <div class="desc-hover-reveal">
+                <p class="font-label-mono text-stardust-cream/70 text-xs leading-relaxed lowercase text-justify">A sustainable waste management system designed to encourage recycling, waste segregation, and environmental awareness through a modern digital platform.</p>
+            </div>
+        </div>
+        <div class="mt-4 pt-4 border-t border-glass-edge/50">
+            <div class="flex flex-wrap">
+                <span class="tech-badge">HTML</span>
+                <span class="tech-badge">CSS</span>
+                <span class="tech-badge">JS</span>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">Django</span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Card 2 -->
+<div class="liquid-glass p-1 group flex flex-col relative overflow-hidden transition-transform duration-500 hover:-translate-y-2 border border-glass-edge hover:border-turquoise-400/50 hover:shadow-[0_0_20px_rgba(0,229,255,0.2)] cursor-pointer" onclick="openModal('fitlife')">
+    <div class="relative aspect-[4/3] overflow-hidden" style="--hover-accent: #00E5FF;">
+        <img src="fitlife.webp" class="w-full h-full object-cover scale-110 group-hover:scale-100 transition-transform duration-700 opacity-80" alt="FITLIFE Project">
+        <div class="absolute inset-0 bg-gradient-to-t from-space-deep/90 via-space-deep/30 to-transparent pointer-events-none"></div>
+        <div class="particles-container" id="particles-2"></div>
+        <div class="absolute top-4 left-4">
+            <span class="font-label-mono text-[10px] bg-white/10 text-[#00E5FF] px-2 py-1 border border-[#00E5FF]/50 backdrop-blur-sm shadow-[0_0_10px_rgba(0,229,255,0.3)]">TRAINING ONLINE</span>
+        </div>
+        <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end z-20">
+            <div class="flex flex-col">
+                <span class="font-label-mono text-xs text-stardust-cream mb-1 shadow-sm">Gym & Fitness Website</span>
+            </div>
+            <button class="w-10 h-10 bg-[#8A2BE2] hover:bg-[#00E5FF] hover:text-space-deep flex items-center justify-center transition-all duration-300 group-hover:rotate-45 relative overflow-hidden shadow-[0_0_15px_rgba(138,43,226,0.6)] group-hover:shadow-[0_0_20px_rgba(0,229,255,0.5)]">
+                <span class="material-symbols-outlined text-white group-hover:text-space-deep relative z-10 transition-colors">arrow_outward</span>
+            </button>
+        </div>
+    </div>
+    <div class="px-5 py-5 flex-1 flex flex-col justify-between bg-space-deep/40 z-10">
+        <div>
+            <h3 class="font-headline-lg-mobile text-3xl uppercase text-primary tracking-wide drop-shadow-md group-hover:text-[#00E5FF] transition-colors duration-300">FITLIFE</h3>
+            <div class="desc-hover-reveal">
+                <p class="font-label-mono text-stardust-cream/70 text-xs leading-relaxed lowercase text-justify">A modern fitness platform featuring workout plans, trainer profiles, membership information, fitness tracking, and motivational user experiences.</p>
+            </div>
+        </div>
+        <div class="mt-4 pt-4 border-t border-glass-edge/50">
+            <div class="flex flex-wrap">
+                <span class="tech-badge">HTML</span>
+                <span class="tech-badge">CSS</span>
+                <span class="tech-badge">JS</span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Card 3 -->
+<div class="liquid-glass p-1 group flex flex-col relative overflow-hidden transition-transform duration-500 hover:-translate-y-2 border border-glass-edge hover:border-pink-500/50 hover:shadow-[0_0_20px_rgba(255,0,85,0.2)] cursor-pointer" onclick="openModal('regex-sour')">
+    <div class="relative aspect-[4/3] overflow-hidden" style="--hover-accent: #FF0055;">
+        <img src="regex-sour.jpg" class="w-full h-full object-cover scale-110 group-hover:scale-100 transition-transform duration-700 opacity-80" alt="REGEX-SOUR Project">
+        <div class="absolute inset-0 bg-gradient-to-t from-space-deep/90 via-space-deep/30 to-transparent pointer-events-none"></div>
+        <div class="particles-container" id="particles-3"></div>
+        <div class="absolute top-4 left-4">
+            <span class="font-label-mono text-[10px] bg-[#FF0055]/10 text-[#FF0055] px-2 py-1 border border-[#FF0055]/50 backdrop-blur-sm shadow-[0_0_10px_rgba(255,0,85,0.3)]">SERVING NOW</span>
+        </div>
+        <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end z-20">
+            <div class="flex flex-col">
+                <span class="font-label-mono text-xs text-stardust-cream mb-1 shadow-sm">Restaurant Experience</span>
+            </div>
+            <button class="w-10 h-10 bg-[#8A2BE2] hover:bg-[#FF0055] hover:text-white flex items-center justify-center transition-all duration-300 group-hover:rotate-45 relative overflow-hidden shadow-[0_0_15px_rgba(138,43,226,0.6)] group-hover:shadow-[0_0_20px_rgba(255,0,85,0.5)]">
+                <span class="material-symbols-outlined text-white relative z-10 transition-colors">arrow_outward</span>
+            </button>
+        </div>
+    </div>
+    <div class="px-5 py-5 flex-1 flex flex-col justify-between bg-space-deep/40 z-10">
+        <div>
+            <h3 class="font-headline-lg-mobile text-3xl uppercase text-primary tracking-wide drop-shadow-md group-hover:text-[#FF0055] transition-colors duration-300">REGEX-SOUR</h3>
+            <div class="desc-hover-reveal">
+                <p class="font-label-mono text-stardust-cream/70 text-xs leading-relaxed lowercase text-justify">A premium restaurant website showcasing menus, featured dishes, table reservations, customer reviews, and an immersive dining experience.</p>
+            </div>
+        </div>
+        <div class="mt-4 pt-4 border-t border-glass-edge/50">
+            <div class="flex flex-wrap">
+                <span class="tech-badge">HTML</span>
+                <span class="tech-badge">CSS</span>
+                <span class="tech-badge">JS</span>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECTION: REVIEWS -->
+<section id="reviews" class="relative bg-space-deep py-24 overflow-hidden border-t border-glass-edge/30">
+    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 pointer-events-none mix-blend-lighten"></div>
+    <div class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
+        <div class="flex flex-col items-center mb-16 text-center">
+            <span class="font-accent-cursive text-[#00E5FF] text-xl block mb-2">System Feedback...</span>
+            <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase text-primary tracking-widest relative">
+                USER <span class="relative text-transparent [-webkit-text-stroke:1px_#6FFF00]">REVIEWS</span>
+            </h2>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Review 1 -->
+            <div class="liquid-glass p-8 relative group hover:-translate-y-2 transition-transform duration-500 hover:shadow-[0_0_30px_rgba(111,255,0,0.15)] border border-glass-edge hover:border-neon-thrust/50">
+                <span class="material-symbols-outlined text-4xl text-neon-thrust/40 absolute top-4 right-4">format_quote</span>
+                <div class="mb-6 h-12 flex items-center gap-1 text-neon-thrust blur-[0.5px] group-hover:blur-none transition-all">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                </div>
+                <p class="font-label-mono text-stardust-cream/80 text-xs leading-relaxed mb-8 relative z-10 normal-case">
+                    "Piyush ne mera EcoBin project exactly waise hi deliver kiya jaise maine socha tha. UI clean hai, features smoothly kaam karte hain aur deadline se pehle project complete ho gaya. Communication bhi bahut professional tha. Definitely recommend karunga."
+                </p>
+                <div class="flex items-center gap-4 border-t border-glass-edge/40 pt-4">
+                    <div class="w-10 h-10 rounded-full bg-neon-thrust/20 border border-neon-thrust flex items-center justify-center text-neon-thrust font-button-text">A.S</div>
+                    <div>
+                        <h4 class="font-headline-lg-mobile text-lg text-primary uppercase leading-none">Aarav Sharma</h4>
+                        <span class="font-label-mono text-[10px] text-neon-thrust uppercase tracking-widest">Startup Founder</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="liquid-glass p-8 relative group hover:-translate-y-2 transition-transform duration-500 hover:shadow-[0_0_30px_rgba(0,229,255,0.15)] border border-glass-edge hover:border-[#00E5FF]/50">
+                <span class="material-symbols-outlined text-4xl text-[#00E5FF]/40 absolute top-4 right-4">format_quote</span>
+                <div class="mb-6 h-12 flex items-center gap-1 text-[#00E5FF] blur-[0.5px] group-hover:blur-none transition-all">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                </div>
+                <p class="font-label-mono text-stardust-cream/80 text-xs leading-relaxed mb-8 relative z-10 normal-case">
+                    "FitLife Gym website ke liye maine kaafi developers se baat ki thi, lekin Piyush ne sabse achha solution diya. Design modern hai aur mobile par bhi perfectly responsive hai. Mere gym members ko website bahut pasand aayi."
+                </p>
+                <div class="flex items-center gap-4 border-t border-glass-edge/40 pt-4">
+                    <div class="w-10 h-10 rounded-full bg-[#00E5FF]/20 border border-[#00E5FF] flex items-center justify-center text-[#00E5FF] font-button-text">R.V</div>
+                    <div>
+                        <h4 class="font-headline-lg-mobile text-lg text-primary uppercase leading-none">Rohit Verma</h4>
+                        <span class="font-label-mono text-[10px] text-[#00E5FF] uppercase tracking-widest">Fitness Coach</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="liquid-glass p-8 relative group hover:-translate-y-2 transition-transform duration-500 hover:shadow-[0_0_30px_rgba(255,0,85,0.15)] border border-glass-edge hover:border-[#FF0055]/50">
+                <span class="material-symbols-outlined text-4xl text-[#FF0055]/40 absolute top-4 right-4">format_quote</span>
+                <div class="mb-6 h-12 flex items-center gap-1 text-[#FF0055] blur-[0.5px] group-hover:blur-none transition-all">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined">star_half</span>
+                </div>
+                <p class="font-label-mono text-stardust-cream/80 text-xs leading-relaxed mb-8 relative z-10 normal-case">
+                    "Restaurant website ke liye jo work deliver hua usne meri expectations exceed kar di. Online menu, booking section aur overall user experience kaafi smooth hai. Agar aapko professional website chahiye to inke saath kaam kar sakte hain."
+                </p>
+                <div class="flex items-center gap-4 border-t border-glass-edge/40 pt-4">
+                    <div class="w-10 h-10 rounded-full bg-[#FF0055]/20 border border-[#FF0055] flex items-center justify-center text-[#FF0055] font-button-text">P.S</div>
+                    <div>
+                        <h4 class="font-headline-lg-mobile text-lg text-primary uppercase leading-none">Priya Singh</h4>
+                        <span class="font-label-mono text-[10px] text-[#FF0055] uppercase tracking-widest">Restaurant Owner</span>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 4: CTA -->
+<section id="join" class="relative min-h-[707px] flex items-center overflow-hidden bg-space-deep">
+<video autoplay="" class="w-full h-full object-cover" loop="" muted="" playsinline="">
+<source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260331_055729_72d66327-b59e-4ae9-bb70-de6ccb5ecdb0.mp4" type="video/mp4"/>
+</video>
+<div class="absolute inset-0 bg-gradient-to-r from-space-deep via-space-deep/60 to-transparent"></div>
+<div class="absolute inset-0 flex items-center">
+<div class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="relative inline-block max-w-3xl">
+<span class="font-accent-cursive text-headline-lg-mobile text-neon-thrust block mb-4">Join Us...</span>
+<h2 class="font-headline-xl text-headline-lg-mobile md:text-headline-xl leading-none uppercase">
+                        Building Websites So You Don't Have To Worry.
+                    </h2>
+<button class="mt-12 bg-primary text-space-deep font-button-text text-xl px-12 py-5 rounded-none hover:bg-neon-thrust transition-all active:scale-95 glow-hover uppercase tracking-widest">
+                        LET'S BUILD TOGETHER
+                    </button>
+</div>
+</div>
+</div>
+<!-- Social Container Stack -->
+<div class="absolute bottom-12 left-margin-desktop hidden md:flex flex-col gap-1 liquid-glass p-2">
+<div class="w-12 h-12 flex items-center justify-center hover:text-neon-thrust cursor-pointer transition-colors">
+<span class="font-label-mono">TW</span>
+</div>
+<div class="w-12 h-12 flex items-center justify-center hover:text-neon-thrust cursor-pointer transition-colors">
+<span class="font-label-mono">DC</span>
+</div>
+<div class="w-12 h-12 flex items-center justify-center hover:text-neon-thrust cursor-pointer transition-colors">
+<span class="font-label-mono">IG</span>
+</div>
+</div>
+</section>
+
+<!-- SECTION 5: CONTACT -->
+<section id="contact" class="bg-space-deep py-24 border-t border-glass-edge/30 relative">
+    <div class="absolute inset-0 bg-gradient-to-t from-neon-thrust/5 to-transparent"></div>
+    <div class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10 grid grid-cols-1 md:grid-cols-2 gap-16">
+        <div>
+            <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase text-primary tracking-widest mb-4">
+                DO <span class="font-accent-cursive text-headline-lg-mobile text-neon-thrust block mb-4">connecT</span>
+            </h2>
+            <p class="font-label-mono text-stardust-cream/70 text-sm leading-relaxed mb-12">
+                Ready to build the next generation of web applications? Open a secure channel and let's collaborate on your next project.
+            </p>
+            <div class="space-y-6">
+                <div class="flex items-center gap-4 text-stardust-cream group cursor-pointer">
+                    <div class="w-12 h-12 liquid-glass flex items-center justify-center border border-glass-edge group-hover:border-neon-thrust transition-colors">
+                        <span class="material-symbols-outlined text-neon-thrust">mail</span>
+                    </div>
+                    <span class="font-label-mono text-sm tracking-wider group-hover:text-neon-thrust transition-colors">hiipiyush@gmail.com</span>
+                </div>
+                <div class="flex items-center gap-4 text-stardust-cream group cursor-pointer">
+                    <div class="w-12 h-12 liquid-glass flex items-center justify-center border border-glass-edge group-hover:border-neon-thrust transition-colors">
+                        <span class="material-symbols-outlined text-neon-thrust">location_on</span>
+                    </div>
+                    <span class="font-label-mono text-sm tracking-wider group-hover:text-neon-thrust transition-colors">Greater Noida // SECTOR 52</span>
+                </div>
+            </div>
+        </div>
+        <div class="liquid-glass p-8 border border-glass-edge relative">
+            <div class="absolute -top-3 -right-3 text-neon-thrust opacity-20">
+                <span class="material-symbols-outlined" style="font-size:4rem;">radar</span>
+            </div>
+            <form class="flex flex-col gap-6 relative z-10" onsubmit="event.preventDefault(); alert('Transmission Sent. Sequence Initiated.');">
+                <span class="font-accent-cursive text-headline-lg-mobile text-neon-thrust block mb-4">Fill..</span>
+                <div>
+                    <label class="font-label-mono text-[10px] text-neon-thrust uppercase tracking-widest block mb-2">THIS</label>
+                    <input type="text" class="w-full bg-space-deep/80 border border-glass-edge p-4 font-label-mono text-stardust-cream focus:border-neon-thrust focus:outline-none transition-colors" placeholder="Enter Name..." required>
+                </div>
+                <div>
+                    <label class="font-label-mono text-[10px] text-neon-thrust uppercase tracking-widest block mb-2">THIS</label>
+                    <input type="email" class="w-full bg-space-deep/80 border border-glass-edge p-4 font-label-mono text-stardust-cream focus:border-neon-thrust focus:outline-none transition-colors" placeholder="Enter Email..." required>
+                </div>
+                <div>
+                    <label class="font-label-mono text-[10px] text-neon-thrust uppercase tracking-widest block mb-2">AND THIS</label>
+                    <textarea class="w-full bg-space-deep/80 border border-glass-edge p-4 font-label-mono text-stardust-cream focus:border-neon-thrust focus:outline-none transition-colors h-32 resize-none" placeholder="Enter Message..." required></textarea>
+                </div>
+                <button type="submit" class="bg-neon-thrust text-space-deep font-button-text px-8 py-4 uppercase tracking-widest hover:bg-white hover:text-space-deep transition-colors glow-hover mt-4 w-fit">
+                    SEND TRANSMISSION
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-16 bg-space-deep/80 backdrop-blur-xl border-t border-glass-edge">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary">ARIGATO</span>
+<span class="font-label-mono text-stardust-cream/50 uppercase tracking-tighter">PIYUSH'S WORLD OF CODES</span>
+</div>
+<div class="flex gap-8 font-label-mono text-body-md">
+<a class="text-on-surface-variant hover:text-neon-thrust transition-all duration-300 hover:-translate-y-1" href="#">ANIMATED</a>
+<a class="text-on-surface-variant hover:text-neon-thrust transition-all duration-300 hover:-translate-y-1" href="#">SIMPLE</a>
+<a class="text-on-surface-variant hover:text-neon-thrust transition-all duration-300 hover:-translate-y-1" href="#">3D</a>
+<a class="text-on-surface-variant hover:text-neon-thrust transition-all duration-300 hover:-translate-y-1" href="#">REACT</a>
+</div>
+<p class="font-label-mono text-stardust-cream/30 text-[10px] md:text-label-mono uppercase">
+                © 2026 PORTFOLIO — ALL RIGHTS RESERVED.
+            </p>
+</div>
+</footer>
+<!-- Project Modal -->
+<div id="project-modal" class="modal-overlay">
+    <div class="modal-content liquid-glass fui-bracket p-1 w-full max-w-4xl relative bg-space-deep/95 border border-neon-thrust/30 shadow-[0_0_50px_rgba(111,255,0,0.1)]">
+        <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 bg-space-deep/80 border border-glass-edge flex items-center justify-center hover:bg-neon-thrust hover:text-space-deep transition-all z-20 hover:border-transparent cursor-pointer group">
+            <span class="material-symbols-outlined group-hover:rotate-90 transition-transform">close</span>
+        </button>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-0 overflow-hidden relative">
+            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-20 pointer-events-none mix-blend-lighten"></div>
+            
+            <div class="relative h-64 md:h-auto overflow-hidden bg-space-deep/50 border-b md:border-b-0 md:border-r border-glass-edge/30">
+                <img id="modal-image" class="w-full h-full object-cover opacity-60" src="" alt="">
+                <div class="absolute inset-0 bg-gradient-to-t from-space-deep via-transparent to-transparent"></div>
+            </div>
+            
+            <div class="p-8 md:p-12 flex flex-col justify-center bg-gradient-to-br from-space-deep to-[#030b1c] relative z-10 w-full h-full">
+                <span id="modal-status" class="font-label-mono text-[10px] text-neon-thrust tracking-[0.2em] mb-2 uppercase block"></span>
+                <h2 id="modal-title" class="font-headline-lg-mobile text-5xl md:text-6xl text-primary uppercase mb-2 drop-shadow-md"></h2>
+                <h4 id="modal-category" class="font-accent-cursive text-[#8A2BE2] text-xl mb-6 normal-case"></h4>
+                
+                <p id="modal-desc" class="font-label-mono text-sm leading-relaxed text-stardust-cream/80 lowercase mb-8 text-justify"></p>
+                
+                <div class="mb-8">
+                    <span class="font-label-mono text-[10px] text-stardust-cream/50 uppercase tracking-widest block mb-3">Tech Protocol</span>
+                    <div id="modal-tech" class="flex flex-wrap gap-2"></div>
+                </div>
+                
+                <div class="flex flex-wrap gap-4 mt-auto border-t border-glass-edge/30 pt-6">
+                    <a id="modal-live-link" href="#" target="_blank" class="flex items-center gap-2 bg-[#8A2BE2] text-white px-6 py-3 font-button-text text-sm hover:bg-neon-thrust hover:text-space-deep transition-colors tracking-widest shadow-[0_0_15px_rgba(138,43,226,0.4)] hover:shadow-[0_0_20px_rgba(111,255,0,0.5)]">
+                        <span class="material-symbols-outlined text-[18px]">public</span> VIEW LIVE
+                    </a>
+                    <a id="modal-source-link" href="#" target="_blank" class="flex items-center gap-2 bg-transparent border border-glass-edge text-stardust-cream px-6 py-3 font-button-text text-sm hover:border-neon-thrust hover:text-neon-thrust transition-colors tracking-widest">
+                        <span class="material-symbols-outlined text-[18px]">code</span> SOURCE
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Micro-interaction Scripts -->
+<script>
+        const projectData = {
+            'ecobin': {
+                title: 'ECOBIN',
+                category: 'Smart Waste Management Platform',
+                desc: 'A sustainable waste management system designed to encourage recycling, waste segregation, and environmental awareness through a modern digital platform.',
+                tech: ['HTML', 'CSS', 'JS', 'Python', 'Django'],
+                status: 'SYSTEM ACTIVE',
+                image: 'ecobin.jpg',
+                liveLink: './ecobin/index.html',
+                sourceLink: './ecobin'
+            },
+            'fitlife': {
+                title: 'FITLIFE',
+                category: 'Gym & Fitness Website',
+                desc: 'A modern fitness platform featuring workout plans, trainer profiles, membership information, fitness tracking, and motivational user experiences.',
+                tech: ['HTML', 'CSS', 'JS'],
+                status: 'TRAINING ONLINE',
+                image: 'fitlife.webp',
+                liveLink: './Fitlife/index.html',
+                sourceLink: './Fitlife'
+            },
+            'regex-sour': {
+                title: 'REGEX-SOUR',
+                category: 'Restaurant Experience',
+                desc: 'A premium restaurant website showcasing menus, featured dishes, table reservations, customer reviews, and an immersive dining experience.',
+                tech: ['HTML', 'CSS', 'JS'],
+                status: 'SERVING NOW',
+                image: 'regex-sour.jpg',
+                liveLink: './regex-sour/index.html',
+                sourceLink: './regex-sour'
+            }
+        };
+
+        const projectModal = document.getElementById('project-modal');
+        function openModal(projectId) {
+            const data = projectData[projectId];
+            if(!data) return;
+            
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-category').textContent = data.category;
+            document.getElementById('modal-desc').textContent = data.desc;
+            document.getElementById('modal-status').textContent = 'STATUS: ' + data.status;
+            
+            const techContainer = document.getElementById('modal-tech');
+            techContainer.innerHTML = '';
+            data.tech.forEach(t => {
+                const span = document.createElement('span');
+                span.className = 'tech-badge';
+                span.textContent = t;
+                techContainer.appendChild(span);
+            });
+            
+            const imageElem = document.getElementById('modal-image');
+            imageElem.src = data.image;
+            
+            document.getElementById('modal-live-link').href = data.liveLink;
+            document.getElementById('modal-source-link').href = data.sourceLink;
+            
+            projectModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            projectModal.classList.remove('active');
+            document.body.style.overflow = '';
+            // tiny delay before removing video src
+            setTimeout(() => {
+                document.getElementById('modal-video').src = '';
+            }, 400);
+        }
+
+        // Close on overlay click
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) {
+                closeModal();
+            }
+        });
+
+        // Initialize Particles
+        function generateParticles(containerId, count) {
+            const container = document.getElementById(containerId);
+            if(!container) return;
+            for(let i=0; i<count; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = Math.random() * 3 + 1;
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.left = (Math.random() * 100) + '%';
+                p.style.top = (Math.random() * 100) + '%';
+                p.style.animationDelay = (Math.random() * 5) + 's';
+                p.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                container.appendChild(p);
+            }
+        }
+        
+        generateParticles('particles-1', 15);
+        generateParticles('particles-2', 15);
+        generateParticles('particles-3', 15);
+
+        // Atmospheric Scroll Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroVideo = document.querySelector('section video');
+            if(heroVideo) {
+                heroVideo.style.transform = `translateY(${scrolled * 0.4}px)`;
+            }
+        });
+
+        // Hover Sound (Conceptual)
+        const buttons = document.querySelectorAll('button, a');
+        buttons.forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                // Future implementation: btn.play(hoverChime);
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribe - FitLife Gym</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables - Matching index.html */
+        :root {
+            --primary-color: #e50914;
+            --primary-hover: #b20710;
+            --bg-color: #0b0b0b;
+            --bg-light: #181818;
+            --bg-lighter: #242424;
+            --text-main: #ffffff;
+            --text-muted: #aaaaaa;
+            --transition: all 0.3s ease;
+        }
+
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Header */
+        header {
+            padding: 20px 5%;
+            background-color: rgba(11, 11, 11, 0.98);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--primary-color);
+        }
+
+        .back-link {
+            color: var(--text-muted);
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 60px 5%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .checkout-container {
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Order Summary Card */
+        .summary-card {
+            background-color: var(--bg-light);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 40px;
+            height: fit-content;
+        }
+
+        .summary-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-transform: uppercase;
+        }
+
+        .plan-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .plan-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .plan-price {
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+
+        .plan-price span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .summary-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .summary-features li {
+            padding: 10px 0;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .summary-features li i {
+            color: var(--primary-color);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* Form Area */
+        .form-section {
+            background-color: var(--bg-light);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 40px;
+        }
+
+        .form-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .step-indicator {
+            display: flex;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+
+        .step {
+            flex: 1;
+            height: 4px;
+            background-color: var(--bg-lighter);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .step.active {
+            background-color: var(--primary-color);
+        }
+
+        .step-label {
+            position: absolute;
+            top: 10px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .step.active .step-label {
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--bg-lighter);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(229, 9, 20, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            flex: 1;
+            padding: 15px;
+            background-color: var(--bg-lighter);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .payment-method.selected {
+            border-color: var(--primary-color);
+            color: white;
+            background-color: rgba(229, 9, 20, 0.1);
+        }
+
+        /* Form Steps Logic (CSS only for display) */
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Success Message */
+        .success-message {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-message i {
+            font-size: 4rem;
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+
+        .success-message h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .success-message p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo">
+            <i class="fas fa-dumbbell"></i> FitLife
+        </a>
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="checkout-container">
+            
+            <!-- Left Side: Form -->
+            <div class="form-section">
+                
+                <!-- Success State (Hidden initially) -->
+                <div id="successState" class="step-content">
+                    <div class="success-message">
+                        <i class="fas fa-check-circle"></i>
+                        <h2>Welcome to FitLife!</h2>
+                        <p>Your subscription was successful. You will receive a welcome email shortly with your access details and next steps.</p>
+                        <button onclick="window.close()" class="btn" style="width: auto; padding: 15px 40px;">Back to Dashboard</button>
+                    </div>
+                </div>
+
+                <!-- Form Steps (Visible initially) -->
+                <div id="formState" class="step-content active">
+                    <h2>Complete Subscription</h2>
+                    
+                    <div class="step-indicator">
+                        <div class="step active" id="step1-ind">
+                            <span class="step-label">Details</span>
+                        </div>
+                        <div class="step" id="step2-ind">
+                            <span class="step-label">Payment</span>
+                        </div>
+                    </div>
+
+                    <form id="subscriptionForm">
+                        
+                        <!-- Step 1: Personal Details -->
+                        <div id="step1" class="step-content active">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>First Name</label>
+                                    <input type="text" id="fname" required placeholder="John">
+                                </div>
+                                <div class="form-group">
+                                    <label>Last Name</label>
+                                    <input type="text" id="lname" required placeholder="Doe">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="email" required placeholder="john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="phone" required placeholder="(555) 123-4567">
+                            </div>
+                            <button type="button" class="btn" id="nextBtn">Continue to Payment</button>
+                        </div>
+
+                        <!-- Step 2: Payment Details -->
+                        <div id="step2" class="step-content">
+                            <label>Payment Method</label>
+                            <div class="payment-methods">
+                                <div class="payment-method selected">
+                                    <i class="fas fa-qrcode"></i> <!-- UPI -->
+                                </div>
+                                <div class="payment-method">
+                                    <i class="fas fa-credit-card"></i> <!-- RuPay / Cards -->
+                                </div>
+                                <div class="payment-method">
+                                    <i class="fas fa-university"></i> <!-- Net Banking -->
+                                </div>
+                            </div>
+                            
+                            <!-- Dynamic Payment Fields based on selection -->
+                            <div id="paymentFields">
+                                <div class="form-group">
+                                    <label>UPI ID</label>
+                                    <input type="text" id="upiId" placeholder="username@upi">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row" style="margin-top: 20px;">
+                                <button type="button" class="btn" id="backBtn" style="background-color: var(--bg-lighter); color: var(--text-main);">Back</button>
+                                <button type="submit" class="btn">Confirm Payment</button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Side: Summary -->
+            <div class="summary-card">
+                <h2>Order Summary</h2>
+                
+                <div class="plan-details">
+                    <span class="plan-name" id="selectedPlanName">Standard Plan</span>
+                    <div class="plan-price" id="selectedPlanPrice">$49<span>/mo</span></div>
+                </div>
+
+                <ul class="summary-features" id="planFeatures">
+                    <!-- Injected by JS -->
+                </ul>
+
+                <hr style="border-color: rgba(255,255,255,0.1); margin-bottom: 20px;">
+                
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; color: var(--text-muted);">
+                    <span>Subtotal</span>
+                    <span id="subtotalPrice">₹2,499.00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 20px; color: var(--text-muted);">
+                    <span>GST (18%)</span>
+                    <span id="taxPrice" style="color: var(--primary-color);">₹0.00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 20px; color: var(--text-muted);">
+                    <span>Processing Fee</span>
+                    <span>₹0.00</span>
+                </div>
+                
+                <div class="total-row">
+                    <span>Total Due Today</span>
+                    <span id="totalPrice" style="color: var(--primary-color);">₹2,499.00</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Data for plans
+        const plans = {
+            'basic': {
+                name: 'Basic Plan',
+                price: '₹1,999',
+                sub: 1999.00,
+                features: [
+                    'Free Fitness Assessment',
+                    '24/7 Gym Access',
+                    'Access to Locker Rooms'
+                ]
+            },
+            'standard': {
+                name: 'Standard Plan',
+                price: '₹3,499',
+                sub: 3499.00,
+                features: [
+                    'Free Fitness Assessment',
+                    '24/7 Gym Access',
+                    'Access to Locker Rooms',
+                    'Group Fitness Classes'
+                ]
+            },
+            'premium': {
+                name: 'Premium Plan',
+                price: '₹4,999',
+                sub: 4999.00,
+                features: [
+                    'Free Fitness Assessment',
+                    '24/7 Gym Access',
+                    'Access to Locker Rooms',
+                    'Group Fitness Classes',
+                    '2 Personal Training Sessions'
+                ]
+            }
+        };
+
+        // Determine plan from URL (e.g. subscribe.html?plan=premium)
+        const urlParams = new URLSearchParams(window.location.search);
+        let selectedPlan = urlParams.get('plan') || 'standard'; // Default to standard
+
+        // Validate plan
+        if (!plans[selectedPlan]) {
+            selectedPlan = 'standard';
+        }
+
+        const planData = plans[selectedPlan];
+
+        // Update UI with plan data
+        document.getElementById('selectedPlanName').textContent = planData.name;
+        document.getElementById('selectedPlanPrice').innerHTML = `${planData.price}<span>/mo</span>`;
+        
+        let gst = (planData.sub * 0.18);
+        let finalTotal = planData.sub + gst;
+        
+        document.getElementById('subtotalPrice').textContent = `₹${planData.sub.toLocaleString('en-IN')}.00`;
+        document.getElementById('taxPrice').textContent = `₹${gst.toLocaleString('en-IN')}`;
+        document.getElementById('totalPrice').textContent = `₹${finalTotal.toLocaleString('en-IN')}`;
+        
+        const featuresList = document.getElementById('planFeatures');
+        planData.features.forEach(feature => {
+            const li = document.createElement('li');
+            li.innerHTML = `<i class="fas fa-check"></i> ${feature}`;
+            featuresList.appendChild(li);
+        });
+
+        // Form Logic
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step1Ind = document.getElementById('step1-ind');
+        const step2Ind = document.getElementById('step2-ind');
+        const nextBtn = document.getElementById('nextBtn');
+        const backBtn = document.getElementById('backBtn');
+        const form = document.getElementById('subscriptionForm');
+        
+        // Next Button
+        nextBtn.addEventListener('click', () => {
+            // Basic validation
+            const fname = document.getElementById('fname').value;
+            const email = document.getElementById('email').value;
+            
+            if(!fname || !email) {
+                alert("Please fill in the required fields (First Name, Email).");
+                return;
+            }
+
+            step1.classList.remove('active');
+            step2.classList.add('active');
+            step2Ind.classList.add('active');
+        });
+
+        // Back Button
+        backBtn.addEventListener('click', () => {
+            step2.classList.remove('active');
+            step1.classList.add('active');
+            step2Ind.classList.remove('active');
+        });
+
+        // Payment Method selection
+        const methods = document.querySelectorAll('.payment-method');
+        const paymentFields = document.getElementById('paymentFields');
+        
+        const methodTemplates = [
+            `
+                <div class="form-group">
+                    <label>UPI ID</label>
+                    <input type="text" id="upiId" placeholder="username@upi" required>
+                </div>
+            `,
+            `
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" id="cardName" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" id="cardNum" placeholder="0000 0000 0000 0000" maxlength="16" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" id="exp" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="password" id="cvv" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+            `,
+            `
+                <div class="form-group">
+                    <label>Select Bank</label>
+                    <select style="width: 100%; padding: 15px; background-color: var(--bg-lighter); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 5px; color: var(--text-main); font-size: 1rem;" required>
+                        <option value="">Choose Bank</option>
+                        <option value="sbi">State Bank of India</option>
+                        <option value="hdfc">HDFC Bank</option>
+                        <option value="icici">ICICI Bank</option>
+                        <option value="axis">Axis Bank</option>
+                    </select>
+                </div>
+            `
+        ];
+
+        methods.forEach((method, index) => {
+            method.addEventListener('click', () => {
+                methods.forEach(m => m.classList.remove('selected'));
+                method.classList.add('selected');
+                paymentFields.innerHTML = methodTemplates[index];
+            });
+        });
+
+        // Form Submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show Success State
+            document.getElementById('formState').style.display = 'none';
+            document.getElementById('successState').style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriBot - Offline Health AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #5B0E14;
+            --primary-hover: #F1E194;
+            --bg-color: #0F172A;
+            --bg-light: #1E293B;
+            --bg-lighter: #334155;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --success: #27ae60;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* --- NutriBot Central UI Styles --- */
+        .chatbot-container {
+            width: 100%;
+            max-width: 500px;
+            height: 80vh;
+            max-height: 800px;
+            background-color: var(--bg-light);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chatbot-header {
+            padding: 20px 25px;
+            background-color: var(--bg-lighter);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .chatbot-header i {
+            font-size: 2.5rem;
+            color: var(--primary-hover);
+            margin-bottom: 10px;
+        }
+
+        .chatbot-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .chatbot-header p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--success);
+            border-radius: 50%;
+            margin-right: 5px;
+            box-shadow: 0 0 5px var(--success);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chatbot-messages::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 15px 20px;
+            border-radius: 18px;
+            font-size: 1rem;
+            line-height: 1.6;
+            word-wrap: break-word;
+            position: relative;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ai-message {
+            background-color: var(--bg-lighter);
+            color: var(--text-main);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .user-message {
+            background-color: var(--primary-color);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 15px rgba(91, 14, 20, 0.3);
+        }
+
+        .chatbot-input-area {
+            padding: 20px;
+            background-color: var(--bg-lighter);
+            display: flex;
+            gap: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .chatbot-input-area input {
+            flex: 1;
+            padding: 15px 20px;
+            background-color: var(--bg-color);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .chatbot-input-area input:focus {
+            border-color: var(--primary-hover);
+            box-shadow: 0 0 10px rgba(241, 225, 148, 0.1);
+        }
+
+        .chatbot-input-area button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(91, 14, 20, 0.4);
+        }
+
+        .chatbot-input-area button:hover {
+            background-color: var(--primary-hover);
+            color: var(--bg-color);
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(241, 225, 148, 0.4);
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            height: 24px;
+        }
+
+        .typing-indicator span {
+            display: block;
+            width: 6px;
+            height: 6px;
+            background-color: var(--primary-hover);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* Suggested Queries */
+        .suggestions {
+            display: flex;
+            gap: 10px;
+            padding: 0 25px 20px;
+            overflow-x: auto;
+            background-color: var(--bg-lighter);
+        }
+
+        .suggestions::-webkit-scrollbar { height: 0; }
+
+        .suggestion-chip {
+            background-color: var(--bg-light);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .suggestion-chip:hover {
+            background-color: rgba(91, 14, 20, 0.2);
+            color: var(--primary-hover);
+            border-color: var(--primary-hover);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="chatbot-container">
+        <!-- Header -->
+        <div class="chatbot-header">
+            <i class="fas fa-robot"></i>
+            <h2>NutriBot AI</h2>
+            <p><span class="status-dot"></span> Offline Medical & Nutrition Database</p>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chatbot-messages" id="chatbot-messages">
+            <div class="message ai-message">
+                Hello! I am NutriBot, your dedicated offline health and nutrition AI assistant. 🍏💪<br><br>
+                I can provide calorie counts, macros, and basic dietary advice. What would you like to know today?
+            </div>
+        </div>
+
+        <!-- Quick Suggestions -->
+        <div class="suggestions" id="suggestions">
+            <div class="suggestion-chip">How many calories in an apple?</div>
+            <div class="suggestion-chip">Protein in a boiled egg?</div>
+            <div class="suggestion-chip">Tips for weight loss</div>
+            <div class="suggestion-chip">Calories in chicken breast</div>
+            <div class="suggestion-chip">Healthy fat sources</div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chatbot-input-area">
+            <input type="text" id="chatbot-input" placeholder="Ask about food, calories, diet..." autocomplete="off">
+            <button id="chatbot-send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Offline Logic -->
+    <script>
+        const inputField = document.getElementById('chatbot-input');
+        const sendBtn = document.getElementById('chatbot-send');
+        const messageBox = document.getElementById('chatbot-messages');
+        const suggestionChips = document.querySelectorAll('.suggestion-chip');
+
+        // NutriBot Offline Food Database (Lowercased keys for easier matching)
+        const foodDatabase = {
+            "apple": "A medium apple contains about 95 calories, 25g of carbs, and is a great source of fiber and vitamin C.",
+            "banana": "A medium banana has roughly 105 calories, 27g of carbohydrates, and is excellent for potassium.",
+            "chicken breast": "100g of grilled chicken breast provides around 165 calories, 31g of high-quality protein, and essentially zero carbs.",
+            "chicken": "100g of typical cooked chicken has about 239 calories and 27g of protein. Chicken breast is leaner (165 calories/100g).",
+            "egg": "One large boiled egg has about 78 calories, 6g of protein, and 5g of healthy fats.",
+            "rice": "1 cup (158g) of cooked white rice has about 205 calories and 45g of carbs. Brown rice has slightly fewer calories (216) but double the fiber.",
+            "oats": "Half a cup (40g) of dry oats has roughly 150 calories, 5g of protein, and 27g of carbs.",
+            "salmon": "100g of cooked salmon contains about 206 calories, 22g of protein, and is exceptionally high in healthy Omega-3 fats.",
+            "broccoli": "One cup of chopped raw broccoli is only 31 calories but packs 2.4g of fiber and tons of Vitamin K and C.",
+            "almonds": "A 1-ounce handful of almonds (about 23 nuts) has 164 calories, 6g protein, and 14g of healthy fats.",
+            "beef": "100g of cooked lean ground beef (90% lean) has about 215 calories and 26g of protein.",
+            "milk": "1 cup (240ml) of whole milk contains 149 calories, 8g protein, and 8g fat. Skim milk has 83 calories and 0 fat.",
+            "paneer": "100g of paneer contains roughly 296 calories, 14g of protein, and 25g of fats. It's great for vegetarian keto diets.",
+            "chapati": "One medium whole-wheat chapati/roti has about 71 calories, 15g carbs, and 2g of protein.",
+            "roti": "One medium whole-wheat roti has about 71 calories, 15g carbs, and 2g of protein.",
+            "dal": "1 bowl (approx 150g) of cooked yellow dal (lentils) has about 104 calories, 7g protein, and 18g carbs.",
+            "pizza": "One slice of a medium cheese pizza is roughly 250-280 calories. A whole pizza can easily exceed 2,000 calories! Enjoy in moderation.",
+            "burger": "A standard fast-food cheeseburger has around 300-400 calories. Gourmet restaurant burgers can be 800+ calories.",
+            "sweet potato": "A medium sweet potato has around 103 calories and 24g of carbs, packed with Vitamin A.",
+            "peanut butter": "Two tablespoons (32g) of peanut butter contain about 190 calories, 16g of fat, and 7g of protein.",
+            "tuna": "One can of tuna in water (165g) has about 130 calories and a massive 29g of pure protein.",
+            "greek yogurt": "A typical 170g container of plain non-fat Greek yogurt has just 100 calories but an impressive 17g of protein."
+        };
+
+        // NutriBot FAQ Offline Logic
+        const healthFaqs = [
+            {
+                keywords: ["weight loss", "lose weight", "fat loss", "burn fat"],
+                answer: "For healthy weight loss, you need to maintain a caloric deficit (burning more calories than you eat). Focus on high-protein foods to preserve muscle, eat plenty of high-volume/low-calorie vegetables to stay full, and drink at least 2 liters of water daily."
+            },
+            {
+                keywords: ["gain weight", "bulk", "build muscle", "muscle gain", "grow muscle"],
+                answer: "To build muscle, you need a slight caloric surplus and enough protein (1.6-2.2g per kg of body weight). Combine this with progressive overload in your weight lifting routine."
+            },
+            {
+                keywords: ["healthy fats", "good fats", "fats"],
+                answer: "Great sources of healthy fats include avocados, nuts (almonds, walnuts), chia seeds, olive oil, and fatty fish like salmon. Healthy fats are essential for hormone production and brain health."
+            },
+            {
+                keywords: ["how much protein", "protein powder", "whey", "high protein"],
+                answer: "Protein is crucial for muscle repair. Aim for 1.6-2.2g per kg of body weight if active. Good sources: chicken, fish, eggs, lentils, tofu, paneer, and whey protein powder (which is just a convenient supplement, not magic!)."
+            },
+            {
+                keywords: ["how many calories", "daily calories", "calorie needs", "maintenance"],
+                answer: "Daily calorie needs vary by person. On average, adult women need around 2,000 calories per day to maintain weight, while adult men need about 2,500. To lose weight, subtract 300-500 from your maintenance."
+            },
+            {
+                keywords: ["creatine", "supplements", "pre workout", "bcaa"],
+                answer: "Creatine monohydrate is one of the most researched and effective supplements for strength and muscle gain (take 3-5g daily). Pre-workouts mainly provide caffeine for energy. BCAAs are generally covered if you eat enough protein."
+            },
+            {
+                keywords: ["best time to workout", "when to exercise", "morning or evening"],
+                answer: "The best time to work out is whenever you can be most consistent! Some prefer mornings for a fast-paced start, while others prefer evenings when they are stronger. Consistency matters much more than timing."
+            },
+            {
+                keywords: ["cardio or weights", "lift weights", "strength training"],
+                answer: "Both are important! Strength training builds muscle and boosts metabolism, while cardio improves heart health and endurance. A good routine includes 3-4 days of lifting and 1-2 days of cardio."
+            },
+            {
+                keywords: ["sore", "soreness", "muscle pain", "recovery", "stretch"],
+                answer: "Muscle soreness (DOMS) is normal after a tough workout. To recover faster: prioritize 7-9 hours of sleep, stay hydrated, eat protein, and try light active recovery like walking or stretching."
+            },
+            {
+                keywords: ["belly fat", "spot reduction", "flat stomach", "abs", "six pack"],
+                answer: "You cannot spot-reduce belly fat. Doing 1000 crunches won't burn fat strictly from your stomach. To get visible abs, you need an overall caloric deficit until your body fat percentage drops low enough (approx 10-15% for men, 18-22% for women)."
+            },
+            {
+                keywords: ["cheat meal", "junk food", "sugar", "pizza", "burger", "sweet"],
+                answer: "One bad meal won't make you fat, just like one good meal won't make you fit! The 80/20 rule is great: get 80% of your calories from whole, nutritious foods, and leave 20% for treats to stay sane."
+            },
+            {
+                keywords: ["water", "hydration", "drink water"],
+                answer: "Hydration is key for metabolism and muscle recovery! Aim for at least 2.5 to 3 liters of water a day. If you sweat heavily during workouts, add an extra liter."
+            },
+            {
+                keywords: ["keto", "ketogenic", "low carb", "no carb"],
+                answer: "Keto is a high-fat, very low-carb diet. It's great for rapid water-weight loss and managing insulin, but it's not strictly necessary for fat loss. Any diet works as long as you are in a caloric deficit!"
+            },
+            {
+                keywords: ["intermittent fasting", "fasting", "skip breakfast"],
+                answer: "Intermittent fasting (like 16:8) is a tool to help control calorie intake by restricting your eating window. It doesn't magically burn more fat than eating the same calories spread throughout the day, but many find it convenient."
+            },
+            {
+                keywords: ["motivation", "give up", "tired", "lazy"],
+                answer: "Motivation is temporary, discipline is permanent. Don't rely on feeling 'motivated'. Build habits! Even a bad 20-minute workout is better than skipping it entirely. You've got this!"
+            }
+        ];
+
+        function getOfflineResponse(query) {
+            query = query.toLowerCase();
+
+            // 1. Strict health/nutrition filter
+            const validKeywords = ['calorie', 'eat', 'health', 'protein', 'diet', 'nutrition', 'fat', 'carbs', 'weight', 'food', 'muscle', 'water', 'cardio', 'workout', 'exercise', 'supplements', 'creatine', 'abs', 'belly', 'sore', 'stretch', 'keto', 'fasting', 'motivation'];
+            const foodKeys = Object.keys(foodDatabase);
+            
+            const isHealthRelated = validKeywords.some(kw => query.includes(kw)) || foodKeys.some(food => query.includes(food)) || healthFaqs.some(faq => faq.keywords.some(kw => query.includes(kw)));
+
+            if (!isHealthRelated) {
+                return "I am a strict health, nutrition, and fitness AI. I can only assist you with querying food calories, macronutrients, and providing dietary advice. I am not programmed to answer other topics. 🤖🍏";
+            }
+
+            // 2. Exact database matching for specific foods
+            for (const food of foodKeys) {
+                if (query.includes(food)) {
+                    return foodDatabase[food];
+                }
+            }
+
+            // 3. Keyword matching for general FAQs
+            for (const faq of healthFaqs) {
+                if (faq.keywords.some(kw => query.includes(kw))) {
+                    return faq.answer;
+                }
+            }
+
+            // 4. Fallback for unrecognized health query
+            return "That's a great health question! Since I am currently operating in offline mode, my database is limited to common whole foods (like rice, chicken, eggs, apples, almonds, etc.) and basic dietary advice. Try asking me 'How many calories in an egg?'";
+        }
+
+        async function processMessage(text) {
+            // Append user message
+            addMessage(text, 'user-message');
+            inputField.value = '';
+
+            // Loading state
+            const loadingId = 'loading-' + Date.now();
+            const loadingHTML = `
+                <div class="typing-indicator">
+                    <span></span><span></span><span></span>
+                </div>
+            `;
+            addMessage(loadingHTML, 'ai-message', loadingId);
+
+            // Simulate AI processing delay
+            await new Promise(r => setTimeout(r, 800 + Math.random() * 600));
+
+            // Generate response
+            const response = getOfflineResponse(text);
+
+            // Replace loading state with actual message
+            const loadingElement = document.getElementById(loadingId);
+            if (loadingElement) {
+                loadingElement.innerHTML = response;
+                loadingElement.removeAttribute('id');
+            } else {
+                addMessage(response, 'ai-message');
+            }
+
+            scrollToBottom();
+        }
+
+        function addMessage(text, className, id = null) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${className}`;
+            if (id) msgDiv.id = id;
+            msgDiv.innerHTML = text;
+            messageBox.appendChild(msgDiv);
+            scrollToBottom();
+        }
+
+        function scrollToBottom() {
+            messageBox.scrollTo({
+                top: messageBox.scrollHeight,
+                behavior: 'smooth'
+            });
+        }
+
+        // Event Listeners
+        sendBtn.addEventListener('click', () => {
+            const text = inputField.value.trim();
+            if (text) processMessage(text);
+        });
+
+        inputField.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const text = inputField.value.trim();
+                if (text) processMessage(text);
+            }
+        });
+
+        suggestionChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                processMessage(chip.innerText);
+            });
+        });
+
+        // Focus input on load
+        window.onload = () => inputField.focus();
+
+    </script>
+</body>
+</html>
