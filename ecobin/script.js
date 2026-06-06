@@ -658,9 +658,3 @@
             updateEnvWidget();
             setTimeout(addActivity, 2000); // Initial fast activity
         });
-
-
-
-
-
-        <span class="text-neon-thrust">CONTACT</span>
